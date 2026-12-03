@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="kawa" data-size="duzy">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>appscesebility</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- LAUNCHER -->
+<main id="home" class="screen active">
+  <header class="top">
+    <div class="clockbox">
+      <div id="greet" class="greet">Dzień dobry!</div>
+      <div id="clock" class="clock">--:--</div>
+      <div id="date" class="date"></div>
+    </div>
+    <div class="settings">
+      <div class="group" aria-label="Motyw">
+        <button class="opt" data-theme-btn="kawa">☕ Poranna Kawa</button>
+        <button class="opt" data-theme-btn="kominek">🔥 Wieczorny Kominek</button>
+      </div>
+      <div class="group" aria-label="Rozmiar">
+        <button class="opt" data-size-btn="normalny">A Normalny</button>
+        <button class="opt" data-size-btn="duzy"><b>A</b> Duży</button>
+        <button class="opt" data-size-btn="bardzo"><b style="font-size:1.25em">A</b> Bardzo duży</button>
+      </div>
+    </div>
+  </header>
+
+  <form id="searchForm" class="search" autocomplete="off">
+    <span class="searchIcon">🔎</span>
+    <input id="q" type="text" placeholder="Wpisz, czego szukasz albo adres strony…" aria-label="Szukaj">
+    <button class="big primary" type="submit">Szukaj</button>
+  </form>
+  <div id="recent" class="recent"></div>
+
+  <section id="tiles" class="tiles"></section>
+  <button id="addBtn" class="big add">＋ Dodaj własny skrót</button>
+</main>
+
+<!-- PRZEGLĄDARKA -->
+<section id="browser" class="screen">
+  <div class="bar">
+    <button id="backBtn" class="big primary back">← Wróć do Launchera</button>
+    <div id="siteTitle" class="siteTitle"></div>
+    <span id="visits" class="visits"></span>
+    <button id="navBack" class="big" title="Poprzednia strona">◀ Wstecz</button>
+    <button id="reloadBtn" class="big" title="Odśwież">⟳ Odśwież</button>
+    <button id="noteBtn" class="big">📝 Notatnik</button>
+  </div>
+  <div class="viewwrap">
+    <div id="views" class="views"></div>
+    <aside id="notes" class="notes hidden">
+      <h3>📝 Notatnik tej strony</h3>
+      <textarea id="noteText" placeholder="Tu możesz coś zapisać – zapisuje się samo."></textarea>
+      <div class="small">Zapisuje się automatycznie.</div>
+    </aside>
+  </div>
+</section>
+
+<!-- PASJANS -->
+<section id="game" class="screen">
+  <div class="bar">
+    <button class="big primary back" data-home>← Wróć do Launchera</button>
+    <div class="siteTitle">🃏 Cozy Pasjans</div>
+    <span id="gmoves" class="visits"></span>
+    <button id="undoBtn" class="big">↩️ Cofnij ruch</button>
+    <button id="hintBtn" class="big">💡 Podpowiedź</button>
+    <button id="newBtn" class="big">✨ Nowa gra</button>
+  </div>
+  <div id="table" class="table">
+    <div class="row toprow">
+      <div class="pile stock" id="stock"></div>
+      <div class="pile waste" id="waste"></div>
+      <div class="spacer"></div>
+      <div class="pile found" data-f="0"></div>
+      <div class="pile found" data-f="1"></div>
+      <div class="pile found" data-f="2"></div>
+      <div class="pile found" data-f="3"></div>
+    </div>
+    <div class="row tabrow" id="tabrow"></div>
+  </div>
+  <div id="gmsg" class="gmsg"></div>
+</section>
+
+<!-- OKIENKO -->
+<div id="modal" class="modal hidden">
+  <form id="modalForm" class="dialog">
+    <h2 id="mTitle">Dodaj skrót</h2>
+    <label id="lName">Nazwa<input id="mName" type="text" maxlength="30"></label>
+    <label id="lUrl">Adres strony<input id="mUrl" type="text" placeholder="np. onet.pl"></label>
+    <label id="lIcon">Ikonka (emoji)
+      <input id="mIcon" type="text" maxlength="4" placeholder="⭐">
+      <div class="emojis" id="emojis"></div>
+    </label>
+    <div class="err" id="mErr"></div>
+    <div class="dlgBtns">
+      <button type="button" class="big" id="mCancel">Anuluj</button>
+      <button type="submit" class="big primary">Zapisz</button>
+    </div>
+  </form>
+</div>
+<div id="dragLayer" class="dragLayer"></div>
+<script src="solitaire.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

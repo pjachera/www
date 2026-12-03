@@ -1,0 +1,53 @@
+{
+  "name": "appscesebility",
+  "productName": "appscesebility",
+  "version": "1.0.0",
+  "description": "Przytulny launcher z Pasjansem – duże przyciski, czytelny tekst (babcia friendly)",
+  "main": "main.js",
+  "author": "Piotr Jachera",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/solitaire.test.js",
+    "dist": "electron-builder --mac dmg --arm64 --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "pl.jachera.appscesebility",
+    "productName": "appscesebility",
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "afterPack": "./scripts/adhoc-sign.js",
+    "mac": {
+      "category": "public.app-category.lifestyle",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "appscesebility",
+      "artifactName": "${productName}-${arch}.${ext}"
+    }
+  }
+}

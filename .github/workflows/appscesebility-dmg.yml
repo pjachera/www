@@ -1,0 +1,42 @@
+name: Build macOS DMG
+on:
+  push:
+    paths: ["appscesebility/**", ".github/workflows/appscesebility-dmg.yml"]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dmg:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: appscesebility
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Build DMG (arm64 + x64, unsigned / ad-hoc)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --mac dmg --arm64 --x64 --publish never
+      - run: ls -la dist
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: appscesebility-v1.0.0
+          name: appscesebility 1.0.0
+          make_latest: false
+          body: |
+            **Pobierz:**
+            - Mac z procesorem Apple (M1/M2/M3/M4): `appscesebility-arm64.dmg`
+            - Starszy Mac z procesorem Intel: `appscesebility-x64.dmg`
+
+            Pierwsze uruchomienie: kliknij aplikację prawym przyciskiem → Otwórz (albo Ustawienia systemowe → Prywatność i ochrona → „Otwórz mimo to”).
+          files: |
+            appscesebility/dist/appscesebility-arm64.dmg
+            appscesebility/dist/appscesebility-x64.dmg
+          fail_on_unmatched_files: true

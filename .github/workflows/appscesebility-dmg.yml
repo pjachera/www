@@ -8,7 +8,7 @@ permissions:
   contents: write
 jobs:
   dmg:
-    runs-on: macos-latest
+    runs-on: macos-14
     defaults:
       run:
         working-directory: appscesebility
@@ -22,7 +22,20 @@ jobs:
       - name: Build DMG (arm64 + x64, unsigned / ad-hoc)
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: npx electron-builder --mac dmg --arm64 --x64 --publish never
+          DEBUG: "electron-builder"
+        run: |
+          set +e
+          for attempt in 1 2; do
+            rm -rf dist
+            npx electron-builder --mac dmg --arm64 --x64 --publish never 2>&1 | tee build.log
+            code=${PIPESTATUS[0]}
+            [ "$code" = "0" ] && break
+            sleep 5
+          done
+          if [ "$code" != "0" ]; then
+            grep -v '^\s*$' build.log | tail -25 | while IFS= read -r l; do echo "::error::${l:0:400}"; done
+            exit 1
+          fi
       - run: ls -la dist
       - name: Publish release
         uses: softprops/action-gh-release@v2
